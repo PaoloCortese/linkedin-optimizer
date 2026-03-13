@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="LinkedIn Pro">
+<meta name="theme-color" content="#1e40af">
+<title>LinkedIn Profile Optimizer</title>
+<style>
+:root{--blue:#2563eb;--blue-l:#eff6ff;--green:#16a34a;--green-l:#dcfce7;--purple:#7c3aed;--purple-l:#f5f3ff;--amber:#d97706;--amber-l:#fef3c7;--g50:#f8fafc;--g100:#f1f5f9;--g200:#e2e8f0;--g400:#94a3b8;--g500:#64748b;--g700:#334155;--g900:#0f172a;--r:12px;--safe-b:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--g50);color:var(--g900);line-height:1.6;padding-bottom:calc(80px + var(--safe-b))}
+.container{max-width:600px;margin:0 auto;padding:16px}
+.header{background:linear-gradient(135deg,#1e40af,var(--blue));color:#fff;padding:20px 16px;text-align:center;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.header h1{font-size:17px;font-weight:700;letter-spacing:-.3px}
+.header .sub{font-size:12px;opacity:.8;margin-top:2px}
+.progress{display:flex;gap:4px;justify-content:center;margin-top:10px}
+.progress .dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.3);transition:.3s}
+.progress .dot.done{background:#fff}
+.progress .dot.active{background:#fff;transform:scale(1.3)}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--g200);padding:12px 16px calc(12px + var(--safe-b));display:flex;gap:12px;z-index:100;box-shadow:0 -2px 8px rgba(0,0,0,.06)}
+.nav button{flex:1;padding:14px;border-radius:var(--r);font-size:15px;font-weight:600;border:none;cursor:pointer;transition:.2s}
+.nav .back{background:var(--g100);color:var(--g700)}
+.nav .next{background:var(--blue);color:#fff}
+.nav .next:disabled{background:var(--g200);color:var(--g400)}
+.nav .next:active:not(:disabled){transform:scale(.97)}
+.card{background:#fff;border-radius:var(--r);padding:20px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.06);border:1px solid var(--g100)}
+.card h3{font-size:15px;font-weight:700;color:var(--g900);margin-bottom:2px}
+.card .desc{font-size:13px;color:var(--g500);margin-bottom:12px}
+.card .wa-row{display:flex;gap:6px;margin-bottom:12px}
+.wa-btn{display:inline-flex;align-items:center;gap:4px;padding:6px 12px;border-radius:8px;font-size:12px;font-weight:600;border:none;cursor:pointer;transition:.2s}
+.wa-btn.copy{background:var(--g100);color:var(--g500)}
+.wa-btn.send{background:#25D366;color:#fff}
+.wa-btn:active{transform:scale(.95)}
+.wa-btn.copied{background:var(--green-l);color:var(--green)}
+input[type=text],input[type=number],textarea{width:100%;padding:14px;border:1.5px solid var(--g200);border-radius:10px;font-size:15px;font-family:inherit;outline:none;transition:.2s;-webkit-appearance:none}
+input:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.1)}
+textarea{min-height:90px;resize:vertical}
+.hint{font-size:12px;color:var(--g500);margin-bottom:6px}
+.radio-group{display:flex;flex-direction:column;gap:8px}
+.radio-opt{display:flex;align-items:center;gap:12px;padding:14px;border:1.5px solid var(--g200);border-radius:10px;cursor:pointer;transition:.2s}
+.radio-opt.selected{border-color:var(--blue);background:var(--blue-l)}
+.radio-opt input{width:18px;height:18px;accent-color:var(--blue)}
+.radio-opt span{font-size:14px;font-weight:500}
+.check-group{display:flex;flex-direction:column;gap:8px}
+.check-opt{display:flex;align-items:center;gap:12px;padding:14px;border:1.5px solid var(--g200);border-radius:10px;cursor:pointer;transition:.2s}
+.check-opt.selected{border-color:var(--blue);background:var(--blue-l)}
+.check-opt input{width:18px;height:18px;accent-color:var(--blue)}
+.eeat-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:700}
+.eeat-e1{background:#dbeafe;color:#1d4ed8}
+.eeat-e2{background:var(--green-l);color:#15803d}
+.eeat-a{background:#f3e8ff;color:var(--purple)}
+.eeat-t{background:var(--amber-l);color:#b45309}
+.eeat-info{font-size:13px;padding:14px;border-radius:10px;margin-bottom:16px;line-height:1.6}
+.section-title{display:flex;align-items:center;gap:8px;margin-bottom:16px}
+.section-title span{font-size:24px}
+.section-title h2{font-size:18px;font-weight:700}
+.intro-screen{text-align:center;padding:40px 20px}
+.intro-screen .icon{font-size:56px;margin-bottom:16px}
+.intro-screen h1{font-size:24px;font-weight:800;margin-bottom:8px}
+.intro-screen p{font-size:14px;color:var(--g500);margin-bottom:16px}
+.intro-screen .start-btn{display:inline-block;padding:16px 40px;background:var(--blue);color:#fff;border-radius:var(--r);font-size:16px;font-weight:700;border:none;cursor:pointer;box-shadow:0 4px 12px rgba(37,99,235,.3)}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.stat-card{background:#fff;border:1px solid var(--g200);border-radius:10px;padding:12px;text-align:center}
+.stat-card .num{font-size:22px;font-weight:800}
+.stat-card .label{font-size:11px;color:var(--g500)}
+.prompt-box{background:var(--g900);border-radius:var(--r);padding:16px;position:relative;margin:12px 0;max-height:300px;overflow-y:auto}
+.prompt-box pre{color:#e2e8f0;font-size:12px;white-space:pre-wrap;font-family:'SF Mono',Monaco,monospace;line-height:1.6}
+.prompt-copy{position:sticky;top:0;float:right;padding:8px 16px;background:#fff;color:var(--g900);border:none;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.completeness{padding:16px;background:#fff;border-radius:var(--r);border:1px solid var(--g200);margin-bottom:12px}
+.completeness .bar{background:var(--g100);border-radius:999px;height:8px;overflow:hidden;margin-top:8px}
+.completeness .fill{height:100%;border-radius:999px;transition:.5s}
+.download-btn{display:block;width:100%;padding:16px;border-radius:var(--r);font-size:16px;font-weight:700;border:none;cursor:pointer;margin:16px 0;transition:.2s}
+.download-btn:active{transform:scale(.98)}
+.download-btn.primary{background:var(--blue);color:#fff;box-shadow:0 4px 12px rgba(37,99,235,.3)}
+.download-btn:disabled{background:var(--g200);color:var(--g400);box-shadow:none}
+.new-client{display:block;width:100%;padding:12px;background:var(--amber-l);color:var(--amber);border:2px solid var(--amber);border-radius:var(--r);font-size:14px;font-weight:600;cursor:pointer;margin-top:12px;text-align:center}
+.gradient-box{background:linear-gradient(135deg,var(--blue-l),var(--purple-l));border:1px solid #c7d2fe;border-radius:var(--r);padding:16px;margin-bottom:16px}
+.info-box{background:var(--blue-l);border:1px solid #bfdbfe;border-radius:10px;padding:14px;margin:12px 0;font-size:13px;color:#1e40af}
+.scheda-section h3{font-size:16px;font-weight:700;color:var(--g900);padding-top:16px;border-top:1px solid var(--g200);margin:16px 0 12px}
+.img-prompt{background:var(--purple-l);border:1px solid #e9d5ff;border-radius:10px;padding:14px;margin:10px 0}
+.img-prompt .label{font-size:11px;font-weight:700;color:var(--purple);margin-bottom:6px}
+@media(max-width:380px){.container{padding:12px}.card{padding:16px}}
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>LinkedIn Profile Optimizer</h1>
+  <div class="sub">E-E-A-T + AI Discovery</div>
+  <div class="progress" id="progressDots"></div>
+</div>
+<div class="container" id="content"></div>
+<div class="nav" id="navBar" style="display:none">
+  <button class="back" onclick="App.prev()">Indietro</button>
+  <button class="next" id="nextBtn" onclick="App.next()">Avanti</button>
+</div>
+<script>
+const SETTORI=[{v:'agente_immobiliare',l:'Agente Immobiliare'},{v:'consulente_rete',l:'Consulente di Rete / Franchising'},{v:'consulente_adv',l:'Consulente Pubblicitario'},{v:'altro',l:'Altro professionista'}];
+const TONI=[{v:'diretto',l:'Diretto e concreto'},{v:'caldo',l:'Caldo e relazionale'},{v:'tecnico',l:'Tecnico e preciso'},{v:'narrativo',l:'Narrativo e storytelling'}];
+const OBIETTIVI=[{v:'clienti',l:'Attrarre nuovi clienti'},{v:'posizionamento',l:'Posizionarmi come esperto di zona/settore'},{v:'network',l:'Fare networking nel settore'},{v:'ai_discovery',l:'Essere citato dall\'AI (ChatGPT, Google AI)'},{v:'recruiting',l:'Attrarre collaboratori/talenti'}];
+
+const STEPS=['intro','anagrafica','settore','experience','expertise','authority','trust','aiDiscovery','profilo','output','scheda'];
+const STEP_LABELS=['Start','Anagrafica','Settore','Experience','Expertise','Authority','Trust','AI Discovery','Profilo','Prompt','Scheda'];
+const STEP_ICONS=['\u{1F680}','\u{1F464}','\u{1F3E2}','\u{1F4D6}','\u{1F3AF}','\u{1F3C6}','\u{1F91D}','\u{1F916}','\u{1F4CB}','\u{1F4C4}','\u{1F4E6}'];
+
+const App={
+  step:0,
+  data:{nome:'',area:'',anni:'',haLinkedin:'si',settore:'',franchising:'',settoreAltro:'',clienteIdeale:'',tono:'',obiettivi:[],percorso:'',storiaSignificativa:'',lezioneImparata:'',specializzazione:'',metodo:'',competenzeTop:'',certificazioni:'',numeroPrincipale:'',numeroSecondo:'',numeroTerzo:'',caseStudy:'',riconoscimenti:'',perche:'',valori:'',fraseclienti:'',domandaAI:'',argomentiLocali:'',presenzeOnline:'',titoloAttuale:'',aboutAttuale:'',experienceAttuale:'',postAttuali:''},
+  scheda:{headline:'',about:'',experience:'',note:'',post1:'',post2:'',post3:'',imgPrompt0:'',imgPrompt1:'',imgPrompt2:''},
+
+  init(){
+    try{const s=localStorage.getItem('lpo-data');if(s)this.data=JSON.parse(s)}catch(e){}
+    try{const s=localStorage.getItem('lpo-scheda');if(s)this.scheda=JSON.parse(s)}catch(e){}
+    try{const s=localStorage.getItem('lpo-step');if(s)this.step=parseInt(s)||0}catch(e){}
+    this.render();
+  },
+
+  save(){
+    localStorage.setItem('lpo-data',JSON.stringify(this.data));
+    localStorage.setItem('lpo-scheda',JSON.stringify(this.scheda));
+    localStorage.setItem('lpo-step',this.step);
+  },
+
+  set(key,val){this.data[key]=val;this.save();this.updateNav()},
+  setScheda(key,val){this.scheda[key]=val;this.save()},
+
+  next(){if(this.step<STEPS.length-1){this.step++;this.save();this.render();window.scrollTo(0,0)}},
+  prev(){if(this.step>0){this.step--;this.save();this.render();window.scrollTo(0,0)}},
+  goTo(s){this.step=s;this.save();this.render();window.scrollTo(0,0)},
+
+  reset(){
+    if(confirm('Cancellare tutti i dati e iniziare con un nuovo cliente?')){
+      this.data={nome:'',area:'',anni:'',haLinkedin:'si',settore:'',franchising:'',settoreAltro:'',clienteIdeale:'',tono:'',obiettivi:[],percorso:'',storiaSignificativa:'',lezioneImparata:'',specializzazione:'',metodo:'',competenzeTop:'',certificazioni:'',numeroPrincipale:'',numeroSecondo:'',numeroTerzo:'',caseStudy:'',riconoscimenti:'',perche:'',valori:'',fraseclienti:'',domandaAI:'',argomentiLocali:'',presenzeOnline:'',titoloAttuale:'',aboutAttuale:'',experienceAttuale:'',postAttuali:''};
+      this.scheda={headline:'',about:'',experience:'',note:'',post1:'',post2:'',post3:'',imgPrompt0:'',imgPrompt1:'',imgPrompt2:''};
+      this.step=0;this.save();this.render();window.scrollTo(0,0);
+    }
+  },
+
+  render(){
+    const dots=document.getElementById('progressDots');
+    dots.innerHTML=STEPS.slice(1).map((_,i)=>`<div class="dot ${i+1<this.step?'done':''} ${i+1===this.step?'active':''}"></div>`).join('');
+    const nav=document.getElementById('navBar');
+    nav.style.display=this.step===0?'none':'flex';
+    const el=document.getElementById('content');
+    el.innerHTML=this['render_'+STEPS[this.step]]();
+    this.bind();
+    this.updateNav();
+  },
+
+  bind(){
+    document.querySelectorAll('[data-key]').forEach(el=>{
+      const key=el.dataset.key;
+      const isScheda=el.dataset.scheda==='1';
+      const handler=(e)=>{
+        if(isScheda)this.setScheda(key,e.target.value);
+        else this.set(key,e.target.value);
+      };
+      el.addEventListener('input',handler);
+      el.addEventListener('change',handler);
+    });
+    document.querySelectorAll('[data-radio]').forEach(el=>{
+      el.addEventListener('click',()=>{
+        const key=el.dataset.radio;
+        this.set(key,el.dataset.value);
+        this.render();
+      });
+    });
+    document.querySelectorAll('[data-check]').forEach(el=>{
+      el.addEventListener('click',()=>{
+        const key=el.dataset.check;
+        const val=el.dataset.value;
+        const arr=[...this.data[key]];
+        const idx=arr.indexOf(val);
+        if(idx>=0)arr.splice(idx,1);else arr.push(val);
+        this.set(key,arr);
+        this.render();
+      });
+    });
+  },
+
+  updateNav(){
+    const btn=document.getElementById('nextBtn');
+    if(!btn)return;
+    let ok=true;
+    if(this.step===1)ok=this.data.nome&&this.data.area;
+    if(this.step===2)ok=this.data.settore&&this.data.clienteIdeale;
+    btn.disabled=!ok;
+    btn.textContent=this.step===STEPS.length-1?'':'Avanti';
+    if(this.step===STEPS.length-1)btn.style.display='none';else btn.style.display='';
+  },
+
+  // ── HELPERS ──
+  textField(key,ph,multi,hint,isScheda){
+    const val=isScheda?this.scheda[key]:this.data[key];
+    const tag=multi?'textarea':'input';
+    const type=multi?'':" type='text'";
+    return `${hint?`<div class="hint">${hint}</div>`:''}
+      <${tag}${type} data-key="${key}" ${isScheda?'data-scheda="1"':''} placeholder="${ph}" ${multi?'rows="4"':''}>${multi?(val||''):''}</${tag}>
+      ${!multi?`<script>document.querySelector('[data-key="${key}"]').value=${JSON.stringify(val||'')}<\/script>`:''}`;
+  },
+
+  numberField(key,ph){
+    return `<input type="number" data-key="${key}" placeholder="${ph}" value="${this.data[key]||''}">`;
+  },
+
+  radioField(key,opts){
+    return `<div class="radio-group">${opts.map(o=>
+      `<div class="radio-opt ${this.data[key]===o.v?'selected':''}" data-radio="${key}" data-value="${o.v}">
+        <input type="radio" name="${key}" ${this.data[key]===o.v?'checked':''} readonly>
+        <span>${o.l}</span>
+      </div>`).join('')}</div>`;
+  },
+
+  checkField(key,opts){
+    const vals=this.data[key]||[];
+    return `<div class="check-group">${opts.map(o=>
+      `<div class="check-opt ${vals.includes(o.v)?'selected':''}" data-check="${key}" data-value="${o.v}">
+        <input type="checkbox" ${vals.includes(o.v)?'checked':''} readonly>
+        <span>${o.l}</span>
+      </div>`).join('')}</div>`;
+  },
+
+  waButtons(text){
+    const encoded=encodeURIComponent(text);
+    return `<div class="wa-row">
+      <button class="wa-btn copy" onclick="App.copyWA(this,'${btoa(unescape(encodeURIComponent(text)))}')">&#x1F4CB; Copia</button>
+      <button class="wa-btn send" onclick="window.open('https://wa.me/?text=${encoded}','_blank')">&#x1F4AC; WhatsApp</button>
+    </div>`;
+  },
+
+  copyWA(btn,b64){
+    const text=decodeURIComponent(escape(atob(b64)));
+    navigator.clipboard.writeText(text).then(()=>{
+      btn.classList.add('copied');btn.innerHTML='&#x2713; Copiato';
+      setTimeout(()=>{btn.classList.remove('copied');btn.innerHTML='&#x1F4CB; Copia'},1500);
+    }).catch(()=>{
+      const ta=document.createElement('textarea');ta.value=text;ta.style.cssText='position:fixed;left:-9999px';
+      document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);
+      btn.classList.add('copied');btn.innerHTML='&#x2713; Copiato';
+      setTimeout(()=>{btn.classList.remove('copied');btn.innerHTML='&#x1F4CB; Copia'},1500);
+    });
+  },
+
+  copyText(btn,text){
+    navigator.clipboard.writeText(text).then(()=>{
+      const orig=btn.textContent;btn.textContent='\u2713 Copiato!';btn.style.background='#22c55e';btn.style.color='#fff';
+      setTimeout(()=>{btn.textContent=orig;btn.style.background='';btn.style.color=''},1500);
+    });
+  },
+
+  card(title,desc,waText,body){
+    return `<div class="card"><h3>${title}</h3>${desc?`<div class="desc">${desc}</div>`:''}${waText?this.waButtons(waText):''}${body}</div>`;
+  },
+
+  // ── STEP RENDERERS ──
+
+  render_intro(){
+    return `<div class="intro-screen">
+      <div class="icon">\u{1F517}</div>
+      <h1>LinkedIn Optimizer</h1>
+      <p>Ottimizza i profili LinkedIn dei tuoi clienti per <b>E-E-A-T</b> e <b>AI Discovery</b></p>
+      <div class="gradient-box">
+        <div style="font-size:14px;font-weight:600;color:var(--g700);margin-bottom:10px">LinkedIn: 2\u00B0 dominio pi\u00F9 citato dall'AI</div>
+        <div class="stat-grid">
+          <div class="stat-card"><div class="num" style="color:var(--blue)">95%</div><div class="label">post citati dall'AI sono originali</div></div>
+          <div class="stat-card"><div class="num" style="color:var(--purple)">2\u00B0</div><div class="label">dominio pi\u00F9 citato nelle risposte AI</div></div>
+        </div>
+      </div>
+      <p style="font-size:12px;color:var(--g400);margin-bottom:20px">Usa i pulsanti <b>WA</b> per inviare le domande al cliente durante la consulenza telefonica.</p>
+      <button class="start-btn" onclick="App.next()">Iniziamo</button>
+      ${this.data.nome?`<button class="new-client" onclick="App.reset()" style="margin-top:16px">\u{1F504} Nuovo Cliente</button>`:''}
+    </div>`;
+  },
+
+  render_anagrafica(){
+    return `<div class="section-title"><span>\u{1F464}</span><h2>Anagrafica</h2></div>
+    ${this.card('Nome e cognome del cliente','','',this.textField('nome','es. Giuseppe Ferrara'))}
+    ${this.card('Area geografica e zona operativa','Dove opera? Quali zone copre?',
+      '*Area geografica e zona operativa*\nDove operi? Quali zone copri?\n\n_Esempio: Napoli \u2014 zone Vomero, Chiaia, Posillipo_',
+      this.textField('area','es. Napoli \u2014 zone Vomero, Chiaia, Posillipo'))}
+    ${this.card('Da quanti anni opera nel settore?','',
+      '*Da quanti anni operi nel settore?*\nQuanti anni di esperienza hai nel tuo campo?',
+      this.numberField('anni','es. 8'))}
+    ${this.card('Ha gi\u00E0 un profilo LinkedIn?','','',this.radioField('haLinkedin',[{v:'si',l:'S\u00EC, esiste gi\u00E0 (lo ottimizziamo)'},{v:'no',l:'No, partiamo da zero'}]))}`;
+  },
+
+  render_settore(){
+    let html=`<div class="section-title"><span>\u{1F3E2}</span><h2>Settore e Posizionamento</h2></div>
+    ${this.card('Settore del cliente','','',this.radioField('settore',SETTORI))}`;
+    if(this.data.settore==='agente_immobiliare')
+      html+=this.card('Appartiene a un franchising?','','',this.radioField('franchising',[{v:'tecnocasa',l:'Tecnocasa'},{v:'tecnorete',l:'Tecnorete'},{v:'altro_franchising',l:'Altro franchising (Gabetti, Remax, ecc.)'},{v:'indipendente',l:'Agenzia indipendente'}]));
+    if(this.data.settore==='altro')
+      html+=this.card('Specifica il settore','','',this.textField('settoreAltro','es. Consulente finanziario, Coach...'));
+    html+=this.card('Chi \u00E8 il suo cliente ideale?','Descrivi il target: tipo, budget, problema principale',
+      '*Chi \u00E8 il tuo cliente ideale?*\nDescrivi il tuo target: che tipo di persona, fascia di budget, problema principale che risolvi.\n\n_Esempio: Famiglie che cercano la prima casa, budget 200-400K_',
+      this.textField('clienteIdeale','es. Famiglie che cercano la prima casa, budget 200-400K',true));
+    html+=this.card('Tono di voce preferito','Come vuole essere percepito?','',this.radioField('tono',TONI));
+    html+=this.card('Obiettivi principali su LinkedIn','Selezionane pi\u00F9 di uno','',this.checkField('obiettivi',OBIETTIVI));
+    return html;
+  },
+
+  render_experience(){
+    return `<div class="section-title"><span class="eeat-badge eeat-e1">E &middot; Experience</span></div>
+    <div class="eeat-info" style="background:var(--blue-l);border:1px solid #bfdbfe;color:#1e40af">
+      <b>Experience</b> = esperienza diretta, vissuta in prima persona. Google e le AI vogliono: "Questa persona c'era davvero?"
+    </div>
+    ${this.card('Racconta il percorso professionale','Come \u00E8 iniziato? Quali tappe fondamentali?',
+      '*Raccontami il tuo percorso professionale*\nCome hai iniziato? Quali sono state le tappe fondamentali della tua carriera?\n\n_Esempio: Ho iniziato come collaboratore in un\'agenzia nel 2016, dopo 2 anni ho aperto la mia..._',
+      this.textField('percorso','es. Ho iniziato come collaboratore nel 2016...',true,'Pi\u00F9 sei specifico, pi\u00F9 il profilo sar\u00E0 autentico'))}
+    ${this.card('La storia pi\u00F9 significativa della carriera','Un caso, un cliente, una situazione che ti ha formato',
+      '*Qual \u00E8 la storia pi\u00F9 significativa della tua carriera?*\nUn caso, un cliente, una situazione che ti ha formato.\n\n_Esempio: La vendita pi\u00F9 difficile: un appartamento invenduto 2 anni, venduto in 3 settimane..._',
+      this.textField('storiaSignificativa','es. La vendita pi\u00F9 difficile: un appartamento invenduto 2 anni...',true))}
+    ${this.card('Cosa hai imparato che non si trova sui libri?','La lezione dal campo',
+      '*Cosa hai imparato che non si trova sui libri?*\nQual \u00E8 la lezione pi\u00F9 importante appresa dalla pratica?\n\n_Esempio: Il passaparola conta pi\u00F9 di qualsiasi campagna pubblicitaria..._',
+      this.textField('lezioneImparata','es. Il passaparola conta pi\u00F9 di qualsiasi campagna...',true))}`;
+  },
+
+  render_expertise(){
+    return `<div class="section-title"><span class="eeat-badge eeat-e2">E &middot; Expertise</span></div>
+    <div class="eeat-info" style="background:var(--green-l);border:1px solid #bbf7d0;color:#15803d">
+      <b>Expertise</b> = competenza tecnica dimostrabile. Non basta dire "sono esperto" \u2014 bisogna mostrare il metodo.
+    </div>
+    ${this.card('Qual \u00E8 la tua specializzazione?','Cosa fai meglio degli altri?',
+      '*Qual \u00E8 la tua specializzazione?*\nCosa fai meglio degli altri? In cosa sei il punto di riferimento?\n\n_Esempio: Valutazioni immobiliari precise al 5%, uso analisi comparativa con dati reali_',
+      this.textField('specializzazione','es. Valutazioni immobiliari precise al 5%...',true))}
+    ${this.card('Il tuo metodo di lavoro','Hai un processo, un framework distintivo?',
+      '*Qual \u00E8 il tuo metodo di lavoro?*\nHai un processo che ti distingue dai colleghi?\n\n_Esempio: Metodo in 3 fasi: 1) Analisi mercato 2) Strategia pricing 3) Marketing mirato_',
+      this.textField('metodo','es. Metodo in 3 fasi: 1) Analisi 2) Pricing 3) Marketing',true))}
+    ${this.card('3 competenze che i clienti apprezzano di pi\u00F9','Le competenze pratiche che fanno la differenza',
+      '*Dimmi 3 cose che sai fare e che i clienti apprezzano di pi\u00F9*\n\n_Esempio: 1) Valutazione precisa 2) Negoziazione efficace 3) Conoscenza del quartiere_',
+      this.textField('competenzeTop','es. 1) Valutazione precisa 2) Negoziazione 3) Conoscenza zona',true))}
+    ${this.card('Certificazioni, formazione','Opzionale','',this.textField('certificazioni','es. Agente abilitato, Corso marketing immobiliare...'))}`;
+  },
+
+  render_authority(){
+    return `<div class="section-title"><span class="eeat-badge eeat-a">A &middot; Authoritativeness</span></div>
+    <div class="eeat-info" style="background:var(--purple-l);border:1px solid #e9d5ff;color:var(--purple)">
+      <b>Authoritativeness</b> = i numeri che parlano per te. Risultati concreti, metriche.
+    </div>
+    ${this.card('Numeri principali','Risultati misurabili',
+      '*Quali sono i tuoi numeri principali?*\nRisultati misurabili: vendite, clienti, tempo medio, tasso di successo...\n\n_Esempio: 180+ immobili venduti, 95% clienti soddisfatti, tempo medio vendita 45 giorni_',
+      `<div style="display:flex;flex-direction:column;gap:10px">
+        <div class="hint">Numero principale (il pi\u00F9 impressionante)</div>
+        ${this.textField('numeroPrincipale','es. 180+ immobili venduti')}
+        <div class="hint">Secondo numero</div>
+        ${this.textField('numeroSecondo','es. 95% clienti soddisfatti')}
+        <div class="hint">Terzo numero (opzionale)</div>
+        ${this.textField('numeroTerzo','es. Tempo medio vendita 45 giorni')}
+      </div>`)}
+    ${this.card('Case study / clienti notevoli','Anche anonimi',
+      '*Hai un caso di successo da raccontare?*\nAnche in forma anonima. Un esempio concreto di come hai fatto la differenza.\n\n_Esempio: Ho aiutato una famiglia a trovare casa dopo 6 mesi di ricerca infruttuosa..._',
+      this.textField('caseStudy','es. Ho aiutato una famiglia dopo 6 mesi di ricerca infruttuosa...',true))}
+    ${this.card('Riconoscimenti, premi','Opzionale','',this.textField('riconoscimenti','es. Top producer 2024, Speaker convegno...'))}`;
+  },
+
+  render_trust(){
+    return `<div class="section-title"><span class="eeat-badge eeat-t">T &middot; Trust</span></div>
+    <div class="eeat-info" style="background:var(--amber-l);border:1px solid #fde68a;color:#92400e">
+      <b>Trust</b> = l'elemento umano. La fiducia si costruisce mostrando la persona dietro il professionista.
+    </div>
+    ${this.card('Perch\u00E9 fai questo lavoro?','La motivazione vera, non la brochure',
+      '*Perch\u00E9 fai questo lavoro?*\nLa motivazione vera, personale. Quella che diresti a un amico.\n\n_Esempio: Mi piace vedere la faccia delle persone quando entrano nella casa che cercavano..._',
+      this.textField('perche','es. Mi piace vedere la faccia delle persone quando trovano casa...',true))}
+    ${this.card('I tuoi valori professionali','Cosa non faresti mai? Cosa fai sempre?',
+      '*Quali sono i tuoi valori professionali?*\nCosa non faresti mai? Cosa fai sempre?\n\n_Esempio: Trasparenza sempre \u2014 dico il prezzo reale, non quello che vuole sentirsi dire._',
+      this.textField('valori','es. Trasparenza sempre \u2014 dico il prezzo reale...',true))}
+    ${this.card('Frase che i clienti dicono spesso di te','La testimonianza informale ricorrente',
+      '*C\'\u00E8 una frase che i tuoi clienti dicono spesso di te?*\nIl complimento o commento ricorrente.\n\n_Esempio: "Sei l\'unico che mi ha detto la verit\u00E0 sul prezzo della mia casa"_',
+      this.textField('fraseclienti','es. "Sei l\'unico che mi ha detto la verit\u00E0..."'))}`;
+  },
+
+  render_aiDiscovery(){
+    return `<div class="section-title"><span>\u{1F916}</span><h2>AI Discovery</h2></div>
+    <div class="gradient-box">
+      <div style="font-size:14px;font-weight:600;color:var(--g700);margin-bottom:6px">LinkedIn: 2\u00B0 dominio pi\u00F9 citato dall'AI</div>
+      <div style="font-size:12px;color:var(--g500);line-height:1.6">ChatGPT e Google AI Mode citano i profili LinkedIn. Il 95% dei post citati sono contenuti originali. Brand del franchising = Domain Authority. Profilo personale = segnale "creator".</div>
+    </div>
+    ${this.card('Domanda che un cliente farebbe all\'AI','Se l\'AI rispondesse citando il tuo cliente, sarebbe un successo',
+      '*Qual \u00E8 la domanda che un tuo potenziale cliente farebbe a ChatGPT o Google AI?*\nSe l\'AI rispondesse citando il tuo profilo, quale domanda avrebbe fatto l\'utente?\n\n_Esempio: "Qual \u00E8 la migliore agenzia immobiliare al Vomero?"_',
+      this.textField('domandaAI','es. "Qual \u00E8 la migliore agenzia immobiliare al Vomero?"',true))}
+    ${this.card('Argomenti locali di competenza unica','Temi dove nessuna AI compete con la sua esperienza',
+      '*Su quali argomenti locali hai una competenza unica?*\nTemi specifici dove la tua esperienza batte qualsiasi ricerca online.\n\n_Esempio: Prezzi reali al mq, trend affitti, migliori vie per investimento_',
+      this.textField('argomentiLocali','es. Prezzi reali al mq, trend affitti, migliori vie...',true))}
+    ${this.card('Altre presenze online','Per la coerenza E-E-A-T','',this.textField('presenzeOnline','es. sito web, Google Business, Facebook...'))}`;
+  },
+
+  render_profilo(){
+    if(this.data.haLinkedin==='no')
+      return `<div class="section-title"><span>\u{1F4CB}</span><h2>Profilo Attuale</h2></div>
+      <div class="card" style="text-align:center;color:var(--g500);padding:30px">Il cliente non ha un profilo LinkedIn.<br>Creeremo tutto da zero.</div>`;
+    return `<div class="section-title"><span>\u{1F4CB}</span><h2>Profilo Attuale</h2></div>
+    <div style="font-size:13px;color:var(--g500);margin-bottom:12px">Incolla i testi attuali del profilo per l'audit.</div>
+    ${this.card('Titolo attuale (Headline)','','',this.textField('titoloAttuale','es. Agente Immobiliare presso...'))}
+    ${this.card('Sezione Informazioni','','',this.textField('aboutAttuale','Incolla il testo About...',true))}
+    ${this.card('Sezione Esperienza','','',this.textField('experienceAttuale','Incolla il testo Esperienza...',true))}
+    ${this.card('Post recenti','','',this.radioField('postAttuali',[{v:'nessuno',l:'Nessun post'},{v:'condivisioni',l:'Solo condivisioni'},{v:'saltuari',l:'Post originali saltuari'},{v:'regolari',l:'Post originali regolari'}]))}`;
+  },
+
+  render_output(){
+    const prompt=this.buildPrompt();
+    const fields=[this.data.nome,this.data.settore,this.data.area,this.data.clienteIdeale,this.data.percorso,this.data.specializzazione,this.data.numeroPrincipale,this.data.perche];
+    const pct=Math.round(fields.filter(Boolean).length/fields.length*100);
+    const color=pct>=80?'var(--green)':pct>=50?'var(--amber)':'#ef4444';
+    return `<div class="section-title"><span>\u{1F4C4}</span><h2>Prompt Pronto</h2></div>
+    <div class="completeness">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span style="font-size:14px;font-weight:600">Completezza: ${pct}%</span>
+        <span style="font-size:12px;font-weight:700;color:${color}">${pct>=80?'Ottimo':pct>=50?'Sufficiente':'Incompleto'}</span>
+      </div>
+      <div class="bar"><div class="fill" style="width:${pct}%;background:${color}"></div></div>
+    </div>
+    <div class="info-box">
+      <b>Prossimi passi:</b><br>
+      1. Copia il prompt \u2192 2. Incolla su Claude \u2192 3. Vai alla <b>Scheda Cliente</b>
+    </div>
+    <div class="prompt-box">
+      <button class="prompt-copy" onclick="App.copyText(this,document.getElementById('promptText').textContent)">Copia prompt</button>
+      <pre id="promptText">${this.escHtml(prompt)}</pre>
+    </div>
+    <button class="new-client" onclick="App.reset()">\u{1F504} Nuovo Cliente</button>`;
+  },
+
+  render_scheda(){
+    const imgP=this.getImagePrompts();
+    return `<div class="section-title"><span>\u{1F4E6}</span><h2>Scheda Cliente</h2></div>
+    <div class="gradient-box" style="background:linear-gradient(135deg,var(--green-l),var(--blue-l));border-color:#86efac">
+      <div style="font-size:14px;font-weight:600;color:var(--g700);margin-bottom:4px">Incolla qui i testi generati da Claude</div>
+      <div style="font-size:12px;color:var(--g500)">La scheda HTML include: percorso guidato, testi copia-incolla, checklist, piano editoriale e prompt immagini.</div>
+    </div>
+    ${this.card('Headline scelta','La headline tra le varianti generate','',this.textField('headline','Incolla la headline scelta...',false,null,true))}
+    ${this.card('Testo About (Informazioni)','La sezione About E-E-A-T','',this.textField('about','Incolla il testo About generato...',true,null,true))}
+    ${this.card('Testo Esperienza','Il testo per la sezione Esperienza','',this.textField('experience','Incolla il testo Esperienza...',true,null,true))}
+    ${this.card('Note e istruzioni','Opzionale: Featured, istruzioni operative','',this.textField('note','Opzionale: istruzioni, Featured...',true,null,true))}
+    <div class="scheda-section">
+      <h3>3 Post pronti</h3>
+      ${this.card('Post 1','','',this.textField('post1','Incolla il Post 1...',true,null,true))}
+      ${this.card('Post 2','','',this.textField('post2','Incolla il Post 2...',true,null,true))}
+      ${this.card('Post 3','','',this.textField('post3','Incolla il Post 3...',true,null,true))}
+    </div>
+    <div class="scheda-section">
+      <h3>Prompt immagini suggeriti</h3>
+      <div style="font-size:12px;color:var(--g500);margin-bottom:10px">Auto-generati per settore. Puoi modificarli.</div>
+      ${[0,1,2].map(i=>`<div class="img-prompt">
+        <div class="label">Immagine Post ${i+1}</div>
+        <textarea data-key="imgPrompt${i}" data-scheda="1" rows="3" style="font-size:13px">${this.scheda['imgPrompt'+i]||imgP[i]}</textarea>
+      </div>`).join('')}
+    </div>
+    <button class="download-btn primary" onclick="App.downloadScheda()" ${!this.scheda.headline?'disabled':''}>
+      \u{2B07}\u{FE0F} Scarica Scheda HTML
+    </button>
+    ${!this.scheda.headline?'<div style="text-align:center;font-size:12px;color:var(--g400);margin-top:-8px">Inserisci almeno la headline</div>':''}
+    <button class="new-client" onclick="App.reset()">\u{1F504} Nuovo Cliente</button>`;
+  },
+
+  // ── BUILD PROMPT ──
+  buildPrompt(){
+    const d=this.data;
+    const sett=SETTORI.find(s=>s.v===d.settore);
+    const tono=TONI.find(t=>t.v===d.tono);
+    const objs=d.obiettivi.map(o=>OBIETTIVI.find(ob=>ob.v===o)).filter(Boolean).map(o=>o.l).join(', ');
+    let p=`Usa la skill linkedin-profile-optimizer per ottimizzare il profilo LinkedIn con TUTTI i deliverable.\n\nDATI DEL CLIENTE:\n- Nome: ${d.nome}\n- Settore: ${sett?sett.l:d.settoreAltro||''}${d.franchising?' ('+d.franchising+')':''}\n- Area: ${d.area}\n- Anni: ${d.anni}\n- Cliente ideale: ${d.clienteIdeale}\n- Tono: ${tono?tono.l:''}\n- Obiettivi: ${objs}`;
+    p+=`\n\nE-E-A-T \u2014 EXPERIENCE:\n- Percorso: ${d.percorso}\n- Storia significativa: ${d.storiaSignificativa}\n- Lezione dal campo: ${d.lezioneImparata}`;
+    p+=`\n\nE-E-A-T \u2014 EXPERTISE:\n- Specializzazione: ${d.specializzazione}\n- Metodo: ${d.metodo}\n- Top 3 competenze: ${d.competenzeTop}`;
+    if(d.certificazioni)p+=`\n- Certificazioni: ${d.certificazioni}`;
+    p+=`\n\nE-E-A-T \u2014 AUTHORITY:\n- Numero principale: ${d.numeroPrincipale}\n- Secondo numero: ${d.numeroSecondo}`;
+    if(d.numeroTerzo)p+=`\n- Terzo: ${d.numeroTerzo}`;
+    if(d.caseStudy)p+=`\n- Case study: ${d.caseStudy}`;
+    if(d.riconoscimenti)p+=`\n- Riconoscimenti: ${d.riconoscimenti}`;
+    p+=`\n\nE-E-A-T \u2014 TRUST:\n- Perch\u00E9: ${d.perche}\n- Valori: ${d.valori}`;
+    if(d.fraseclienti)p+=`\n- Frase clienti: "${d.fraseclienti}"`;
+    p+=`\n\nAI DISCOVERY:\n- Domanda target: ${d.domandaAI}\n- Argomenti locali: ${d.argomentiLocali}`;
+    if(d.presenzeOnline)p+=`\n- Presenze online: ${d.presenzeOnline}`;
+    if(d.haLinkedin==='si')p+=`\n\nPROFILO ATTUALE:\n- Titolo: ${d.titoloAttuale}\n- About: ${d.aboutAttuale}\n- Esperienza: ${d.experienceAttuale}\n- Post: ${d.postAttuali}`;
+    else p+=`\n\nNOTA: Profilo da creare da zero.`;
+    return p;
+  },
+
+  getImagePrompts(){
+    const a=this.data.area||'la zona';
+    if(this.data.settore==='agente_immobiliare')return[
+      `Foto panoramica di ${a}, luce naturale, stile editoriale LinkedIn. Contesto urbano/paesaggistico.`,
+      `Interno luminoso immobile curato, home staging professionale, angolo ampio, luce calda.`,
+      `Ritratto professionale agente immobiliare in contesto lavorativo: agenzia, sopralluogo, scrivania.`];
+    if(this.data.settore==='consulente_rete')return[
+      `Team building o formazione: gruppo professionisti in sala riunioni moderna, atmosfera collaborativa.`,
+      `Infografica: crescita della rete, mappa territoriale, stile corporate pulito.`,
+      `Ritratto professionale in contesto business: palco evento, conference room.`];
+    return[
+      `Workspace professionale moderno: scrivania con laptop, ambiente luminoso, stile LinkedIn.`,
+      `Momento di lavoro: brainstorming, presentazione, analisi dati su schermo.`,
+      `Ritratto professionale, sfondo neutro o ufficio moderno, luce naturale.`];
+  },
+
+  escHtml(s){return(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')},
+
+  // ── DOWNLOAD SCHEDA ──
+  downloadScheda(){
+    const d=this.data,s=this.scheda,imgP=this.getImagePrompts();
+    const nome=d.nome||'Cliente';
+    const settL=SETTORI.find(x=>x.v===d.settore);
+    const oggi=new Date().toLocaleDateString('it-IT',{year:'numeric',month:'long',day:'numeric'});
+    const esc=(t)=>(t||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/\n/g,'<br>');
+
+    const textBlock=(title,content,color='#2563eb')=>{
+      if(!content)return'';
+      return`<div style="border-left:4px solid ${color};background:#f8fafc;padding:16px 20px;border-radius:0 8px 8px 0;margin:12px 0">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <strong style="color:#1e293b;font-size:14px">${esc(title)}</strong>
+          <button onclick="copyT(this)" data-t="${esc(content).replace(/<br>/g,'\n')}" style="background:#fff;border:1px solid #e2e8f0;border-radius:6px;padding:4px 12px;font-size:11px;cursor:pointer;color:#64748b">Copia</button>
+        </div>
+        <div style="color:#334155;font-size:13px;line-height:1.7;white-space:pre-wrap">${esc(content)}</div>
+      </div>`;
+    };
+    const ck=(label,id)=>`<label style="display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid #f1f5f9;cursor:pointer">
+      <input type="checkbox" id="${id}" onchange="upd()" style="width:18px;height:18px;margin-top:2px;accent-color:#2563eb;flex-shrink:0">
+      <span style="font-size:13px;color:#334155;line-height:1.5">${label}</span></label>`;
+    const postSec=(n,content,img)=>{
+      if(!content)return'';
+      return`<div style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:20px;margin:16px 0">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+          <h4 style="margin:0;font-size:15px">Post ${n}</h4>
+          <button onclick="copyT(this)" data-t="${esc(content).replace(/<br>/g,'\n')}" style="background:#2563eb;color:#fff;border:none;border-radius:6px;padding:6px 16px;font-size:11px;cursor:pointer;font-weight:600">Copia testo</button>
+        </div>
+        <div style="color:#334155;font-size:13px;line-height:1.7;white-space:pre-wrap;background:#f8fafc;padding:14px;border-radius:8px">${esc(content)}</div>
+        ${img?`<div style="margin-top:12px;background:#faf5ff;border:1px solid #e9d5ff;border-radius:8px;padding:12px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+            <span style="font-size:11px;font-weight:700;color:#7c3aed">PROMPT IMMAGINE</span>
+            <button onclick="copyT(this)" data-t="${esc(img).replace(/<br>/g,'\n')}" style="background:#7c3aed;color:#fff;border:none;border-radius:4px;padding:3px 10px;font-size:10px;cursor:pointer">Copia</button>
+          </div>
+          <div style="color:#6b21a8;font-size:12px;line-height:1.5;font-style:italic">${esc(img)}</div>
+        </div>`:''}
+      </div>`;
+    };
+
+    const html=`<!DOCTYPE html><html lang="it"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Scheda LinkedIn - ${esc(nome)}</title>
+<style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#f1f5f9;color:#1e293b;line-height:1.6}.c{max-width:680px;margin:0 auto;padding:20px}.hd{background:linear-gradient(135deg,#1e40af,#3b82f6);color:#fff;border-radius:16px;padding:32px;margin-bottom:24px;text-align:center}.hd h1{font-size:22px;margin-bottom:8px}.hd .st{font-size:14px;opacity:.9}.hd .mt{font-size:12px;opacity:.7;margin-top:12px}.s{background:#fff;border-radius:12px;padding:24px;margin-bottom:16px;box-shadow:0 1px 3px rgba(0,0,0,.06)}.s h2{font-size:17px;margin-bottom:16px;padding-bottom:8px;border-bottom:2px solid #e2e8f0}.pb{background:#e2e8f0;border-radius:999px;height:8px;overflow:hidden;margin-top:12px}.pf{background:#2563eb;height:100%;border-radius:999px;transition:.5s}.et{display:inline-block;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:700;margin-right:6px}button:active{transform:scale(.97)}@media print{body{background:#fff}.s{box-shadow:none;border:1px solid #e2e8f0;break-inside:avoid}button{display:none!important}}@media(max-width:480px){.c{padding:12px}.hd{padding:24px 16px}.s{padding:16px}}</style></head>
+<body><div class="c">
+<div class="hd"><h1>Scheda Ottimizzazione LinkedIn</h1><div class="st">${esc(nome)} | ${esc(settL?settL.l:'')} | ${esc(d.area)}</div><div class="mt">Generata il ${oggi}</div></div>
+<div class="s"><h2>Avanzamento</h2><div class="pb"><div class="pf" id="pf" style="width:0%"></div></div><div id="pt" style="font-size:13px;font-weight:600;color:#2563eb;margin-top:6px">0%</div></div>
+<div class="s"><h2>1. Percorso Guidato</h2><p style="font-size:13px;color:#64748b;margin-bottom:16px">Segui questi passaggi nell'ordine. Spunta ogni voce completata.</p>
+<h3 style="font-size:14px;color:#475569;margin:16px 0 8px">Foto e Visual</h3>
+${ck('Foto profilo professionale (min 400x400px, volto chiaro, sfondo neutro)','c1')}
+${ck('Foto copertina personalizzata (1584x396px)','c2')}
+<h3 style="font-size:14px;color:#475569;margin:16px 0 8px">Headline</h3>
+${ck('Aggiornare la headline con il testo ottimizzato','c3')}
+<h3 style="font-size:14px;color:#475569;margin:16px 0 8px">Informazioni (About)</h3>
+${ck('Sostituire la sezione Informazioni con il testo E-E-A-T','c4')}
+<h3 style="font-size:14px;color:#475569;margin:16px 0 8px">Esperienza</h3>
+${ck('Aggiornare la sezione Esperienza','c5')}
+${ck('Aggiungere foto/media alle esperienze','c6')}
+<h3 style="font-size:14px;color:#475569;margin:16px 0 8px">In Evidenza (Featured)</h3>
+${ck('Aggiungere almeno 1 contenuto in evidenza','c7')}
+<h3 style="font-size:14px;color:#475569;margin:16px 0 8px">Competenze e Impostazioni</h3>
+${ck('Aggiungere almeno 5 competenze rilevanti','c8')}
+${ck('URL personalizzato (linkedin.com/in/nome-cognome)','c9')}
+${ck('Profilo impostato come Pubblico','c10')}
+${ck('Modalit\u00E0 Creator attivata','c11')}
+<h3 style="font-size:14px;color:#475569;margin:16px 0 8px">Contenuti</h3>
+${ck('Pubblicare il Post 1','c12')}
+${ck('Pubblicare il Post 2','c13')}
+${ck('Pubblicare il Post 3','c14')}</div>
+<div class="s"><h2>2. Testi del Profilo</h2><p style="font-size:13px;color:#64748b;margin-bottom:12px">Copia e incolla su LinkedIn.</p>
+${textBlock('HEADLINE',s.headline)}
+${textBlock('ABOUT (Informazioni)',s.about)}
+${textBlock('ESPERIENZA',s.experience)}
+${s.note?textBlock('NOTE E ISTRUZIONI',s.note,'#64748b'):''}</div>
+<div class="s"><h2>3. Piano Editoriale</h2>
+<table style="width:100%;border-collapse:collapse;font-size:12px"><thead><tr style="background:#f8fafc"><th style="padding:10px;text-align:left;border-bottom:2px solid #e2e8f0">Sett</th><th style="padding:10px;text-align:left;border-bottom:2px solid #e2e8f0">Post</th><th style="padding:10px;text-align:left;border-bottom:2px solid #e2e8f0">E-E-A-T</th><th style="padding:10px;text-align:left;border-bottom:2px solid #e2e8f0">Tipo</th></tr></thead><tbody>
+<tr><td style="padding:10px;border-bottom:1px solid #f1f5f9">1</td><td style="padding:10px">Post 1</td><td style="padding:10px"><span class="et" style="background:#dbeafe;color:#1d4ed8">Experience</span></td><td style="padding:10px">Storia / lezione dal campo</td></tr>
+<tr><td style="padding:10px;border-bottom:1px solid #f1f5f9">1</td><td style="padding:10px">Post 2</td><td style="padding:10px"><span class="et" style="background:#dcfce7;color:#15803d">Expertise</span></td><td style="padding:10px">Metodo / analisi / dati locali</td></tr>
+<tr><td style="padding:10px">2</td><td style="padding:10px">Post 3</td><td style="padding:10px"><span class="et" style="background:#f3e8ff;color:#7c3aed">Authority</span> <span class="et" style="background:#fef3c7;color:#b45309">Trust</span></td><td style="padding:10px">Case study / risultati / valori</td></tr>
+</tbody></table></div>
+<div class="s"><h2>4. Post Pronti</h2>
+${postSec(1,s.post1,s.imgPrompt0||imgP[0])}
+${postSec(2,s.post2,s.imgPrompt1||imgP[1])}
+${postSec(3,s.post3,s.imgPrompt2||imgP[2])}</div>
+<div class="s" style="background:linear-gradient(135deg,#eff6ff,#f5f3ff);border:1px solid #c7d2fe"><h2 style="border-color:#c7d2fe">5. AI Discovery</h2>
+<p style="font-size:13px;color:#4338ca;line-height:1.7">LinkedIn \u00E8 il <b>2\u00B0 dominio pi\u00F9 citato</b> nelle risposte AI. Il <b>95%</b> dei post citati sono originali.
+${d.franchising&&d.franchising!=='indipendente'?`<br><br>Il brand <b>${esc(d.franchising)}</b> fornisce Domain Authority + profilo personale = segnale "creator".`:''}
+${d.domandaAI?`<br><br><b>Domanda target:</b> <em>"${esc(d.domandaAI)}"</em>`:''}</p></div>
+<div style="text-align:center;padding:24px;color:#94a3b8;font-size:11px">LinkedIn Profile Optimizer | ${oggi}</div>
+</div>
+<script>
+function copyT(b){var t=b.getAttribute('data-t').replace(/<br>/g,'\\n');navigator.clipboard.writeText(t).then(function(){var o=b.textContent;b.textContent='\\u2713 Copiato!';b.style.background='#22c55e';b.style.color='#fff';setTimeout(function(){b.textContent=o;b.style.background='';b.style.color=''},1500)})}
+function upd(){var c=document.querySelectorAll('input[type=checkbox]'),d=0;c.forEach(function(x){if(x.checked)d++});var p=Math.round(d/c.length*100);document.getElementById('pf').style.width=p+'%';document.getElementById('pt').textContent=p+'% completato ('+d+'/'+c.length+')';var s={};c.forEach(function(x){s[x.id]=x.checked});try{localStorage.setItem('lpo-sch-${(d.nome||'').replace(/[^a-z0-9]/gi,'').toLowerCase()}',JSON.stringify(s))}catch(e){}}
+(function(){try{var s=localStorage.getItem('lpo-sch-${(d.nome||'').replace(/[^a-z0-9]/gi,'').toLowerCase()}');if(s){var o=JSON.parse(s);Object.keys(o).forEach(function(id){var e=document.getElementById(id);if(e)e.checked=o[id]});upd()}}catch(e){}})();
+<\/script></body></html>`;
+
+    const blob=new Blob([html],{type:'text/html;charset=utf-8'});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');
+    a.href=url;
+    a.download=`scheda-linkedin-${(d.nome||'cliente').replace(/\s+/g,'-').toLowerCase()}.html`;
+    document.body.appendChild(a);a.click();document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+};
+
+App.init();
+</script>
+</body>
+</html>
