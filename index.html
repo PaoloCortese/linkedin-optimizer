@@ -589,12 +589,24 @@ function upd(){var c=document.querySelectorAll('input[type=checkbox]'),d=0;c.for
 <\/script></body></html>`;
 
     const blob=new Blob([html],{type:'text/html;charset=utf-8'});
-    const url=URL.createObjectURL(blob);
-    const a=document.createElement('a');
-    a.href=url;
-    a.download=`scheda-linkedin-${(d.nome||'cliente').replace(/\s+/g,'-').toLowerCase()}.html`;
-    document.body.appendChild(a);a.click();document.body.removeChild(a);
-    URL.revokeObjectURL(url);
+    const fname=`scheda-linkedin-${(d.nome||'cliente').replace(/\s+/g,'-').toLowerCase()}.html`;
+    const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)&&!window.MSStream;
+    if(isIOS){
+      const reader=new FileReader();
+      reader.onload=function(e){
+        const a=document.createElement('a');
+        a.href=e.target.result;
+        a.download=fname;
+        document.body.appendChild(a);a.click();document.body.removeChild(a);
+      };
+      reader.readAsDataURL(blob);
+    } else {
+      const url=URL.createObjectURL(blob);
+      const a=document.createElement('a');
+      a.href=url;a.download=fname;
+      document.body.appendChild(a);a.click();document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
   }
 };
 
